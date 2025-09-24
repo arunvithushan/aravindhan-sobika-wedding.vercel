@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Aravindhan & Sobika — Wedding</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --deep:#5a0f1b;
+  --blush:#fbd6d2;
+  --ivory:#fffaf3;
+  --gold:#e6c200;
+  --plum:#2f0e24;
+  --muted:rgba(255,255,255,0.9);
+  --accent:#c18452;
+  --max-width:1100px;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:Poppins,system-ui,Segoe UI,Roboto,Arial;background:var(--ivory);color:var(--plum);}
+a{text-decoration:none;color:inherit;transition:0.3s;}
+a:hover{color:var(--gold);}
+.wrap{max-width:var(--max-width);margin:0 auto;padding:0 18px;}
+img{max-width:100%;display:block;height:auto;}
+
+/* Global Background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url('https://www.transparenttextures.com/patterns/flowers.png');
+  opacity:0.05;
+  z-index:-2;
+}
+
+/* Hero Section */
+.hero{
+  position:relative;
+  min-height:100vh;
+  background:url("https://images.pexels.com/photos/12432088/pexels-photo-12432088.jpeg") center/cover no-repeat;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  color:var(--ivory);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(45, 0, 20, 0.55);
+  z-index:1;
+}
+.hero-inner{position:relative;z-index:2;padding:0 12px;}
+.eyebrow{font-family:"Great Vibes";font-size:42px;color:var(--gold);margin-bottom:12px;text-shadow:0 3px 10px rgba(0,0,0,0.6);opacity:0;animation:fadeIn 1s forwards;}
+.couple{font-family:"Playfair Display";font-size:64px;font-weight:700;color:var(--ivory);text-shadow:0 5px 20px rgba(0,0,0,0.7);opacity:0;animation:fadeIn 1s forwards;animation-delay:1s;margin-bottom:8px;}
+.invite-text{font-family:"Poppins";font-size:20px;color:var(--blush);text-shadow:0 2px 8px rgba(0,0,0,0.5);opacity:0;animation:fadeIn 1s forwards;animation-delay:2s;}
+
+/* Hero Details */
+.hero-details{position:relative;min-height:40vh;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ivory);padding:40px 12px;}
+.hero-details .sub{font-size:20px;color:var(--gold);margin:8px 0;opacity:0;animation:fadeIn 1s forwards;}
+.sub:nth-child(1){animation-delay:0.5s;}
+.sub:nth-child(2){animation-delay:1.5s;}
+.sub:nth-child(3){animation-delay:2.5s;}
+
+/* Floating Petals */
+@keyframes floatPetal{0%{transform:translateY(-10vh) rotate(0);}100%{transform:translateY(110vh) rotate(360deg);} }
+.petal{position:absolute;top:-10vh;width:28px;height:28px;background:url('https://pngimg.com/uploads/rose/rose_PNG66803.png') no-repeat center/contain;animation:floatPetal 14s linear infinite;opacity:0.8;pointer-events:none;}
+.petal:nth-child(1){left:5%;animation-duration:16s;}
+.petal:nth-child(2){left:20%;animation-duration:18s;animation-delay:4s;}
+.petal:nth-child(3){left:40%;animation-duration:20s;animation-delay:2s;}
+.petal:nth-child(4){left:60%;animation-duration:15s;animation-delay:3s;}
+.petal:nth-child(5){left:75%;animation-duration:17s;animation-delay:6s;}
+.petal:nth-child(6){left:85%;animation-duration:19s;animation-delay:5s;}
+
+@keyframes fadeIn{to{opacity:1;}}
+
+/* Section Titles */
+.section-title{font-family:"Playfair Display";font-size:36px;text-align:center;margin-bottom:20px;color:var(--deep);}
+.section-title::after{content:"❦";display:block;margin-top:8px;color:var(--gold);font-size:18px;}
+
+/* Invitation */
+.invitation{background:var(--blush);padding:60px 12px;text-align:center;}
+.invitation p{max-width:750px;margin:0 auto;line-height:1.7;font-size:16px;color:var(--plum);}
+
+/* Love Story */
+.love-story{padding:60px 0;background:#fff;}
+.love-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;}
+.cta-btn{display:inline-block;padding:12px 28px;border-radius:14px;background:var(--deep);color:#fff;font-weight:600;margin-top:16px;}
+.cta-btn:hover{transform:scale(1.05);background:var(--gold);color:var(--deep);}
+
+/* Schedule */
+.schedule{background:var(--ivory);padding:60px 0;}
+.timeline{max-width:600px;margin:0 auto;}
+.time-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(60,40,30,0.15);}
+.time-label{font-family:"Playfair Display";color:var(--deep);font-size:18px;}
+.time-desc{color:#444;font-size:15px;}
+
+/* Map */
+.map{padding:60px 0;background:var(--blush);}
+.map iframe{width:100%;max-width:100%;height:300px;border:0;border-radius:12px;}
+.map a{text-align:center;display:block;margin-bottom:10px;font-size:15px;font-weight:600;color:var(--deep);}
+.map p{text-align:center;margin-bottom:10px;font-size:15px;color:var(--plum);}
+
+/* Thank You */
+.thank-you{padding:60px 12px;background:var(--plum);color:#fff;text-align:center;}
+.thank-you h2{font-size:32px;margin-bottom:10px;color:var(--gold);}
+#countdown{font-size:22px;font-weight:600;color:var(--blush);margin-top:20px;}
+
+/* Footer */
+footer{padding:16px;text-align:center;background:var(--deep);color:var(--ivory);}
+
+/* Scroll Reveal */
+.fade-in{opacity:0;transform:translateY(40px);transition:all 1s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* Responsive Adjustments */
+@media(max-width:900px){
+  .love-grid{grid-template-columns:1fr;text-align:center;}
+}
+@media(max-width:600px){
+  .eyebrow{font-size:32px;}
+  .couple{font-size:44px;}
+  .invite-text{font-size:18px;}
+  .section-title{font-size:28px;}
+  .map iframe{height:250px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+  <div class="hero-inner wrap">
+    <div class="eyebrow">Road to Forever 💐</div>
+    <div class="couple">Aravindhan & Sobika</div>
+    <div class="invite-text">invite you to celebrate their love 💕</div>
+  </div>
+</section>
+
+<!-- Event Details -->
+<section class="hero-details">
+  <div class="wrap">
+    <div class="sub">Sunday, November 16, 2025 📅</div>
+    <div class="sub">Ceremony 08:23 AM ⏰</div>
+    <div class="sub">Reception Lunch Thereafter 🍽️</div>
+  </div>
+</section>
+
+<!-- Invitation -->
+<section class="invitation fade-in">
+  <div class="wrap">
+    <h2 class="section-title">Wedding Invitation</h2>
+    <p>
+      With the divine blessings and grace of the Almighty,<br>
+      <strong>Mr. & Mrs. Vivekanantharaja Vijayam</strong><br>
+      Late <strong>Mr. Ketheeshwaran & Mrs. Kathirai</strong><br><br>
+      Request the presence & blessings of<br>
+      <strong>Mr & Mrs./Miss/Dr</strong><br>
+      at the auspicious occasion of the marriage of their loving children:<br>
+      <strong>Aravindhan (Aji) & Sobika (Sobi)</strong><br><br>
+      On <strong>Sunday, 16th of November 2025</strong>, from <strong>08:23 AM to 10:27 AM</strong><br>
+      at the <strong>River Side Hotel Inn [Pvt] Ltd — Badulla</strong> and join us for lunch thereafter.
+    </p>
+  </div>
+</section>
+
+<!-- Love Story -->
+<section class="love-story fade-in">
+  <div class="wrap love-grid">
+    <div>
+      <h2 class="section-title">Our Love Story</h2>
+      <p>We first met by fate and grew together through laughter, joy, and challenges. Each step brought us closer, and today we celebrate not just a wedding, but a bond of love and friendship that will last a lifetime.</p>
+      <a class="cta-btn" href="#thank-you">Join Us</a>
+    </div>
+    <div><img src="https://images.pexels.com/photos/31678934/pexels-photo-31678934.jpeg" alt="Couple photo"></div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section class="schedule fade-in">
+  <div class="wrap">
+    <h2 class="section-title">Schedule of Events</h2>
+    <div class="timeline">
+      <div class="time-row"><div class="time-label">08:23 AM</div><div class="time-desc">Wedding Ceremony</div></div>
+      <div class="time-row"><div class="time-label">12:30 PM</div><div class="time-desc">Lunch & Celebration</div></div>
+      <div class="time-row"><div class="time-label">03:00 PM</div><div class="time-desc">Farewell</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="map fade-in">
+  <div class="wrap">
+    <h2 class="section-title">Getting There</h2>
+    <p>River Side Hotel — Badulla. Shuttle and parking details available on request.</p>
+    <a href="https://www.google.com/maps/place/River+Side+Hotel+Inn+%5BPvt%5D+Ltd./@6.9828978,81.0566978,17z/" target="_blank">Click here to open in Google Maps 📍</a>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.598199168795!2d81.0566978!3d6.9828978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae4623c25fb3175%3A0x8252592a694ef35!2sRiver%20Side%20Hotel%20Inn%20%5BPvt%5D%20Ltd.!5e0!3m2!1sen!2slk!4v1727200000000!5m2!1sen!2slk" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- Thank You -->
+<section class="thank-you fade-in" id="thank-you">
+  <div class="wrap">
+    <h2>Thank You 💖</h2>
+    <p>We are so grateful for your love, blessings, and presence on our special day.</p>
+    <div id="countdown"></div>
+  </div>
+</section>
+
+<footer>© 2025 Aravindhan & Sobika</footer>
+
+<script>
+const countdownEl = document.getElementById("countdown");
+const weddingDate = new Date("November 16, 2025 08:23:00").getTime();
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+  if(distance<=0){countdownEl.innerText="The Big Day is Here! 🎉";clearInterval(timerInterval);return;}
+  const d=Math.floor(distance/(1000*60*60*24));
+  const h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const m=Math.floor((distance%(1000*60*60))/(1000*60));
+  const s=Math.floor((distance%(1000*60))/1000);
+  countdownEl.innerText=`${d}d ${h}h ${m}m ${s}s to Go!`;
+}
+const timerInterval=setInterval(updateCountdown,1000);
+updateCountdown();
+const els=document.querySelectorAll('.fade-in');
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});},{threshold:0.1});
+els.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
